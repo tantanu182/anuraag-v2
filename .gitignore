@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Runtime artifacts
+logs/
+data/
+.env
+config/config.yaml
+
+# OS / editor
+.DS_Store
+Thumbs.db

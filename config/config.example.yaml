@@ -1,0 +1,67 @@
+# Wakie Music Bot V2 — example configuration
+#
+# Copy to config/config.yaml and edit. Every key is optional; omitted keys fall
+# back to the dataclass defaults in app/core/config.py. Environment variables
+# override any value here (see .env.example).
+
+device:
+  serial: emulator-5554          # ADB serial of the LDPlayer instance
+  package: com.wakie.android      # Wakie Android package name
+  connect_timeout: 30            # seconds to wait for the app to be ready
+
+polling:
+  interval: 1.0                  # seconds between message reads (M3)
+  reader_retry_attempts: 3
+  reader_retry_delay: 1.0
+
+audio:
+  vlc_audio_device: "CABLE Input (VB-Audio Virtual Cable)"  # VLC output (M6)
+  default_volume: 80
+  max_volume: 200
+
+identity:
+  bot_username: ""               # the bot's own display name (self-detection)
+  owner_username: owner          # full-permission user
+  delegated_users:               # elevated-permission users
+    - alice
+    - bob
+  own_bubble_class: android.widget.FrameLayout  # layout class of the bot's own bubbles
+
+commands:
+  prefix: "/"                    # command prefix
+  cooldown_seconds: 2.0          # min seconds between commands per user
+  respond_to_unknown: false      # reply to unrecognised /commands?
+
+sender:
+  wait_timeout: 5.0              # seconds to wait for input/send button to exist
+  verify_cleared_timeout: 3.0    # seconds to confirm the input cleared after send
+
+music:
+  songs_dir: songs               # folder of local audio files for autoplay
+  max_queue_size: 15             # global cap on the user queue
+  max_per_user: 3                # max pending songs one user may have queued
+  max_track_seconds: 900         # reject songs longer than this (0 = no limit)
+  autoplay: local                # local (shuffle songs_dir) | none
+
+messages:
+  startup: "🎵 Music bot is online! Type /help for commands."  # posted on start (empty disables)
+  shutdown: "Music bot going offline. See you!"                 # posted on stop (empty disables)
+
+ai:
+  provider: groq                 # groq | ollama | gemini | claude | openai-compat | none
+  model: llama-3.3-70b-versatile # provider model id
+  api_key: ""                    # free key (console.groq.com); Ollama needs none
+  base_url: ""                   # override endpoint; required for openai-compat
+  # Examples:
+  #   Groq   -> provider: groq,   model: llama-3.3-70b-versatile, api_key: gsk_...
+  #   Ollama -> provider: ollama, model: llama3.2  (run `ollama pull llama3.2`)
+  #   Gemini -> provider: gemini, model: gemini-2.0-flash, api_key: ...
+  # /talk personality only ("{name}" -> bot name). The bot's real facts (command
+  # list, now-playing, creator/admins) are injected automatically each message.
+  persona: "You are {name}, a reserved, kind, caring, music-loving guy in this Wakie room. Your creator is Siya."
+
+logging:
+  level: INFO                    # DEBUG | INFO | WARNING | ERROR
+  log_dir: logs
+  to_file: true
+  to_console: true

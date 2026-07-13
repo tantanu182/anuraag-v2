@@ -1,0 +1,26 @@
+# Wakie Music Bot V2 — dependencies
+#
+# Milestone 1 imports ONLY PyYAML. The remaining runtime packages are declared
+# here for the target platform but are imported later, in the milestone that
+# needs them (kept off the M1 import path so the foundation stays lightweight).
+
+# --- Milestone 1 (foundation) ---
+PyYAML>=6.0
+
+# --- Milestone 2-3 (device / reader) ---
+uiautomator2>=3.2.0
+adbutils>=2.8.0
+
+# --- Milestone 6-7 (playback / youtube) ---
+python-vlc>=3.0.20123
+yt-dlp>=2024.1.0
+
+# --- config loading from .env (wired in a later milestone) ---
+python-dotenv>=1.0.0
+
+# --- Milestone 10 (AI, optional) ---
+# anthropic>=0.40.0   # only needed if you set ai.api_key for /ask
+
+# --- dev / test ---
+pytest>=8.0
+pytest-asyncio>=0.23
